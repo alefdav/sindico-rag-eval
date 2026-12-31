@@ -1,0 +1,18 @@
+[project]
+name = "sindico-rag-eval"
+version = "0.1.0"
+description = "RAG com avaliação sobre convenção e regimento fictícios de condomínio"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=1.0",
+    "numpy>=2",
+    "pydantic>=2",
+    "sentence-transformers>=5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["testes"]
