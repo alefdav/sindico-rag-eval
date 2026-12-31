@@ -1,5 +1,6 @@
 | Métrica | Trecho por artigo | Trecho por artigo + reranking | Janela fixa | Janela fixa + reranking | Documento inteiro, sem busca |
 |---|---|---|---|---|---|
+| Acerto da fonte, total | 100% (8/8) | 100% (8/8) | 88% (7/8) | 100% (8/8) | não se aplica |
 | Acerto da fonte, com resposta | 100% (6/6) | 100% (6/6) | 100% (6/6) | 100% (6/6) | não se aplica |
 | Acerto da fonte, ambíguas | 100% (2/2) | 100% (2/2) | 50% (1/2) | 100% (2/2) | não se aplica |
 | Fidelidade (juiz) | 100% (8/8) | 100% (8/8) | 100% (8/8) | 100% (8/8) | 100% (8/8) |

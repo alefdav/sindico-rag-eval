@@ -85,6 +85,7 @@ def resumir(casos: list[dict]) -> dict[str, str]:
     amb = [c for c in casos if c["tipo"] == "ambigua"]
     tempos = [c["ms_busca"] + c["ms_modelo"] for c in casos]
     return {
+        "Acerto da fonte, total": razao([c["fonte_ok"] for c in com + amb if c["fonte_ok"] is not None]),
         "Acerto da fonte, com resposta": razao([c["fonte_ok"] for c in com if c["fonte_ok"] is not None]),
         "Acerto da fonte, ambíguas": razao([c["fonte_ok"] for c in amb if c["fonte_ok"] is not None]),
         "Fidelidade (juiz)": razao([c["fiel"] for c in casos if c["situacao"] != "sem_base"]),
@@ -117,6 +118,7 @@ def main() -> int:
     ap.add_argument("--conjunto", choices=["ajuste", "teste"], default="teste")
     ap.add_argument("--execucao", help="nome da pasta em resultados/")
     ap.add_argument("--paralelo", type=int, default=4)
+    ap.add_argument("--so-tabela", action="store_true", help="refaz a tabela das respostas salvas, sem chamar modelo")
     args = ap.parse_args()
     pasta = RAIZ / "resultados" / (args.execucao or args.conjunto)
     pasta.mkdir(parents=True, exist_ok=True)
@@ -127,6 +129,11 @@ def main() -> int:
         for linha in arquivo.read_text(encoding="utf-8").splitlines():
             c = json.loads(linha)
             prontos[c["config"], c["id"]] = c
+    if args.so_tabela:
+        texto = tabela(list(prontos.values()))
+        (pasta / "tabela.md").write_text(texto, encoding="utf-8", newline="\n")
+        print(texto)
+        return 0
     casos = recuperar(carregar_perguntas(args.conjunto))
     faltam = [c for c in casos if (c["config"], c["id"]) not in prontos]
     # Ordem embaralhada com semente fixa: em blocos, a hora da chamada distorce a latência entre configurações.
