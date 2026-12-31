@@ -5,6 +5,7 @@ Uso: uv run python -m rag.avaliar --via api|cli [--conjunto teste] [--execucao n
 import argparse
 import json
 import math
+import random
 import statistics
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -115,7 +116,7 @@ def main() -> int:
     ap.add_argument("--via", choices=["api", "cli"], default="api")
     ap.add_argument("--conjunto", choices=["ajuste", "teste"], default="teste")
     ap.add_argument("--execucao", help="nome da pasta em resultados/")
-    ap.add_argument("--paralelo", type=int, default=6)
+    ap.add_argument("--paralelo", type=int, default=4)
     args = ap.parse_args()
     pasta = RAIZ / "resultados" / (args.execucao or args.conjunto)
     pasta.mkdir(parents=True, exist_ok=True)
@@ -128,6 +129,8 @@ def main() -> int:
             prontos[c["config"], c["id"]] = c
     casos = recuperar(carregar_perguntas(args.conjunto))
     faltam = [c for c in casos if (c["config"], c["id"]) not in prontos]
+    # Ordem embaralhada com semente fixa: em blocos, a hora da chamada distorce a latência entre configurações.
+    random.Random(42).shuffle(faltam)
     print(f"{len(casos)} casos, {len(faltam)} a rodar, {FINAIS} trechos por pergunta", flush=True)
 
     falhas = 0
