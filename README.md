@@ -47,6 +47,7 @@ As respostas do modelo variam entre execuções, então espere números próximo
 | `base/` | Convenção (40 artigos) e regimento (44 artigos) fictícios |
 | `avaliacao/` | 40 perguntas com resposta esperada, artigo e trecho literal, mais o validador |
 | `docs/criterios.md` | Metas e limites, escritos antes da primeira medição |
+| `docs/jornada.md` | Decisões, erros e aprendizados do projeto, do início ao fim |
 | `rag/` | Divisão em trechos, busca, resposta, juiz e avaliação |
 | `resultados/` | Respostas e tabelas das execuções |
 | `estudo-de-caso/` | Textos em português e inglês |
